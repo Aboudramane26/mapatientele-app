@@ -16,17 +16,24 @@
 <h1>Politique de confidentialité — MaPatientèle</h1>
 <p class="maj">Dernière mise à jour : 17 décembre 2026</p>
 
-<p class="note"><strong>En bref :</strong> MaPatientèle ne collecte aucune donnée. Tout ce que vous saisissez reste sur vos appareils, chiffré. Nous n'avons ni serveur ni compte en ligne, et aucun moyen d'accéder à vos dossiers.</p>
+<p class="note"><strong>En bref :</strong> tout ce que vous saisissez sur vos patients reste sur vos appareils, chiffré, et n'est jamais envoyé sur Internet. Notre petit serveur de comptes garde seulement de quoi ouvrir votre compte sur un nouvel appareil (une empreinte de votre e-mail et votre clé chiffrée par votre mot de passe) et des statistiques anonymes d'utilisation, que vous pouvez désactiver. Nous n'avons aucun moyen d'accéder à vos dossiers.</p>
 
 <h2>1. Qui sommes-nous ?</h2>
 <p>MaPatientèle est éditée par <strong>Aboudramane BENGALY</strong>. Contact : <strong><a href="mailto:abou.bengaly97@gmail.com">abou.bengaly97@gmail.com</a></strong>.</p>
 
 <h2>2. Les données que vous saisissez</h2>
 <p>L'application sert aux professionnels de santé à tenir les dossiers de leurs patients : identité, observations médicales, notes d'évolution, ordonnances, bilans, documents, fichiers importés (photos, résultats d'examens), rendez-vous et structures de consultation.</p>
-<p>Ces données sont <strong>enregistrées uniquement sur votre appareil</strong>, dans un coffre chiffré (AES-GCM 256 bits) protégé par votre mot de passe. Elles ne sont <strong>jamais envoyées</strong> à l'éditeur ni à un tiers. L'application ne contient ni publicité, ni outil de mesure d'audience, ni traceur.</p>
+<p>Ces données sont <strong>enregistrées uniquement sur votre appareil</strong>, dans un coffre chiffré (AES-GCM 256 bits) protégé par votre mot de passe. Elles ne sont <strong>jamais envoyées</strong> à l'éditeur ni à un tiers. L'application ne contient ni publicité ni traceur.</p>
 
 <h2>3. Adresse e-mail et mot de passe</h2>
-<p>L'adresse e-mail demandée à la création du coffre sert seulement d'identifiant sur l'appareil. Aucun compte en ligne n'est créé et aucun message ne vous est envoyé. Le mot de passe n'est jamais enregistré en clair : il sert à déchiffrer le coffre.</p>
+<p>L'adresse e-mail et le mot de passe servent à ouvrir votre coffre. Pour que vous puissiez vous connecter sur un nouvel appareil même quand les autres sont éteints, l'application enregistre sur notre serveur de comptes (Cloudflare, en Europe de l'Ouest) :</p>
+<ul>
+<li>une <strong>empreinte</strong> de votre adresse e-mail (SHA-256, calculée sur l'appareil) : l'adresse elle-même n'est jamais envoyée ;</li>
+<li>une empreinte d'un vérificateur calculé à partir de votre mot de passe sur l'appareil : le mot de passe n'est jamais envoyé ;</li>
+<li>la clé de votre coffre, <strong>chiffrée par votre mot de passe</strong> : sans lui, elle est illisible, y compris pour nous ;</li>
+<li>les dates de création, de mise à jour et de dernière connexion du compte.</li>
+</ul>
+<p>Ce serveur ne reçoit <strong>aucune donnée de patient</strong>. Aucun message ne vous est envoyé. Vous pouvez désactiver ce service et effacer ces informations à tout moment : Réglages › Connexion depuis n'importe quel appareil › « Retirer mon compte du serveur ». La connexion sur un nouvel appareil se fait alors seulement quand un autre de vos appareils est ouvert.</p>
 
 <h2>4. Empreinte digitale ou reconnaissance faciale</h2>
 <p>Cette option existe dans la version web de MaPatientèle, sur les appareils compatibles ; l'application Android ne la propose pas pour l'instant. Si vous l'activez, le déverrouillage biométrique utilise le système de votre appareil. Vos données biométriques restent dans le téléphone : l'application ne les reçoit pas et ne les stocke pas.</p>
@@ -39,8 +46,10 @@
 <p><strong>Transfert entre vos appareils :</strong> avec « Envoyer par code » ou « Envoyer à mon autre appareil », vos dossiers vont directement d'un de vos appareils à l'autre (WebRTC), déjà chiffrés par votre coffre. Pour que les deux appareils se trouvent, l'application utilise le service de mise en relation PeerJS (0.peerjs.com) et un serveur STUN de Google : ils voient l'adresse IP des appareils, jamais le contenu des dossiers. Si la liaison directe est impossible, les données chiffrées transitent par un relais PeerJS qui ne les stocke pas. Rien n'est conservé en ligne.</p>
 <p><strong>Nouvelles versions :</strong> si l'option est activée (Réglages › Nouvelles versions), l'application Android lit à son ouverture un petit fichier public (version.json) sur sa page de téléchargement, hébergée par GitHub Pages, pour savoir si une nouvelle version existe ; si vous choisissez « Installer », elle télécharge le nouveau fichier depuis cette même page et Android vous demande de confirmer l'installation. Aucune donnée de patient ni de compte n'est envoyée ; comme pour toute page web, l'hébergeur voit l'adresse IP de l'appareil. Vous pouvez désactiver cette vérification à tout moment.</p>
 
+<p><strong>Statistiques anonymes d'utilisation :</strong> au plus une fois par jour, l'application envoie à notre serveur un numéro d'installation tiré au hasard, la version de l'application, le type d'appareil (Android, iPhone, ordinateur) et, si un compte est ouvert, l'empreinte de l'e-mail décrite plus haut. Cela sert uniquement à compter les installations et les appareils actifs. Aucun nom, aucune donnée de patient ni aucun contenu n'est envoyé. Vous pouvez désactiver cet envoi dans Réglages : les informations déjà envoyées pour cet appareil sont alors effacées. Les jours d'activité sont effacés au bout de 400 jours. Comme pour toute connexion, l'hébergeur (Cloudflare) voit l'adresse IP de l'appareil ; nous ne la conservons pas.</p>
+
 <h2>7. Partage avec des tiers</h2>
-<p>Aucune donnée n'est vendue, louée ou partagée. L'éditeur n'a techniquement accès à aucune de vos données.</p>
+<p>Aucune donnée n'est vendue, louée ou partagée. L'éditeur n'a techniquement accès à aucune donnée de patient. Il voit seulement, sur une page d'administration protégée, des chiffres globaux : nombre de comptes, d'installations, d'appareils actifs, versions utilisées.</p>
 
 <h2>8. Conservation et suppression</h2>
 <p>Les données restent sur l'appareil tant que vous ne les supprimez pas. Vous pouvez supprimer un dossier depuis l'application. Désinstaller l'application efface toutes ses données de l'appareil. Pensez à faire une sauvegarde avant.</p>
