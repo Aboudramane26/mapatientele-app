@@ -27,6 +27,9 @@
   code { font-size:12px; word-break:break-all; background:#eef2f6; padding:2px 4px; border-radius:4px; }
   footer { text-align:center; padding:20px; font-size:14px; color:var(--doux); }
   footer a { color:var(--bleu); }
+  .installer { border:2px solid var(--bleu); }
+  .installer .appareil { margin:4px 0; font-weight:600; color:var(--doux); }
+  .installer .etape { font-size:17px; margin:10px 0 4px; }
 </style>
 </head>
 <body>
@@ -36,6 +39,15 @@
   <p>Vos dossiers patients hors ligne, chiffrés et gardés sur votre appareil.</p>
 </header>
 <main>
+  <section class="carte installer" id="installer">
+    <h2>Installer MaPatientèle sur cet appareil</h2>
+    <p class="appareil" id="inst-appareil"></p>
+    <p class="etape"><b>1.</b> Ouvrez l'application :</p>
+    <a class="btn" href="app/">Ouvrir l'application</a>
+    <p class="etape"><b>2.</b> Une fois dans l'application, <span id="inst-texte">ajoutez-la à l'écran d'accueil depuis le menu du navigateur.</span></p>
+    <p class="petit">Sur Android (Chrome), un bandeau « Installer » apparaît souvent tout seul dans l'application. Une fois installée, MaPatientèle s'ouvre depuis son icône, comme une application, même sans connexion.</p>
+  </section>
+
   <section class="carte">
     <h2>Ouvrir MaPatientèle</h2>
     <a class="btn" href="app/">Ouvrir l'application</a>
@@ -66,5 +78,36 @@
 <footer>
   <a href="confidentialite.html">Politique de confidentialité</a> · Contact : <a href="mailto:abou.bengaly97@gmail.com">abou.bengaly97@gmail.com</a>
 </footer>
+<script>
+/* Consigne d'installation selon l'appareil et le navigateur (page d'accueil et application). */
+function mapatienteleInstallHelp(ua, touch) {
+  ua = ua || navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
+  var android = /Android/i.test(ua);
+  if (ios) {
+    if (/CriOS|FxiOS|EdgiOS/.test(ua)) return { appareil: "iPhone / iPad", texte: "Touchez le bouton Partager (carré avec une flèche, en haut ou en bas), puis « Sur l'écran d'accueil ». Si vous ne le voyez pas, ouvrez cette page dans Safari." };
+    return { appareil: "iPhone / iPad (Safari)", texte: "Touchez le bouton Partager (carré avec une flèche) en bas de l'écran, puis « Sur l'écran d'accueil », puis « Ajouter »." };
+  }
+  if (android) {
+    if (/SamsungBrowser/.test(ua)) return { appareil: "Android (Samsung Internet)", texte: "Touchez le menu ≡ en bas à droite, puis « Ajouter page à » → « Écran d'accueil »." };
+    if (/Firefox/.test(ua)) return { appareil: "Android (Firefox)", texte: "Touchez le menu ⋮, puis « Installer » ou « Ajouter à l'écran d'accueil »." };
+    if (/EdgA/.test(ua)) return { appareil: "Android (Edge)", texte: "Touchez le menu ⋯ en bas, puis « Ajouter au téléphone »." };
+    if (/OPR|Opera/.test(ua)) return { appareil: "Android (Opera)", texte: "Touchez le menu ⋮, puis « Ajouter à… » → « Écran d'accueil »." };
+    return { appareil: "Android (Chrome)", texte: "Touchez le menu ⋮ en haut à droite, puis « Installer l'application » ou « Ajouter à l'écran d'accueil »." };
+  }
+  if (/Edg\//.test(ua)) return { appareil: "Ordinateur (Edge)", texte: "Cliquez sur l'icône d'installation à droite de la barre d'adresse, ou menu ⋯ → « Applications » → « Installer MaPatientèle »." };
+  if (/Firefox/.test(ua)) return { appareil: "Ordinateur (Firefox)", texte: "Vous pouvez l'utiliser directement dans Firefox. Pour l'installer comme une application, ouvrez cette page dans Chrome ou Edge : Firefox sur ordinateur ne sait pas installer les applications web." };
+  if (/Safari/.test(ua) && !/Chrome|Chromium/.test(ua)) return { appareil: "Mac (Safari)", texte: "Menu Fichier → « Ajouter au Dock »." };
+  return { appareil: "Ordinateur (Chrome)", texte: "Cliquez sur l'icône d'installation (écran avec une flèche) à droite de la barre d'adresse, ou menu ⋮ → « Caster, enregistrer et partager » → « Installer MaPatientèle »." };
+}
+
+(function () {
+  var h = mapatienteleInstallHelp(navigator.userAgent, navigator.maxTouchPoints || 0);
+  document.getElementById("inst-appareil").textContent = h.appareil;
+  document.getElementById("inst-texte").textContent = h.texte.charAt(0).toLowerCase() + h.texte.slice(1);
+  var standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  if (standalone) document.getElementById("installer").hidden = true;
+})();
+</script>
 </body>
 </html>
