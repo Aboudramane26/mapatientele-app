@@ -1,0 +1,1 @@
+function e(e){return new Worker(`/mapatientele-app/app/assets/pdf.worker.min-j4beoIdo.js`,{name:e?.name})}export{e as default};
